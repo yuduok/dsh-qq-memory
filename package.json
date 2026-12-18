@@ -1,0 +1,74 @@
+{
+  "name": "dsh-qq-memory",
+  "version": "0.2.0",
+  "description": "QQ 群聊长期记忆系统：全量消息采集、分层 SQLite 记忆（原始/摘要/画像/图谱）、100 条自动提炼、群表情包收集与发送、回复时记忆注入与知识图谱/表情包可视化。",
+  "author": "yuduok",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "qqbot",
+    "cordis",
+    "group-memory",
+    "sqlite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuduok/dsh-qq-memory.git"
+  },
+  "homepage": "https://github.com/yuduok/dsh-qq-memory#readme",
+  "bugs": {
+    "url": "https://github.com/yuduok/dsh-qq-memory/issues"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "default": "./src/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.1-rc.2": "compatible",
+        "0.2.0-rc.2": "compatible"
+      },
+      "note": "宿主要求：Cordis 插件 API + session/event + system-prompt/assemble + tools + webServer；随宿主 rc 版本升级需重新验收。"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+# dsh-qq-memory bundle patch
+#
+# 安装到 profile 后，本 patch 插入 qq-memory 插件行。
+# 默认配置：数据写入插件的默认数据目录（~/.dsh/qq-memory）。
+# 需要改存储位置时，用 profile 的 cordis.patch.yml 覆盖：
+#   - override:
+#       - id: qq-memory
+#         config: { dbPath: ..., mediaDir: ... }
+- insert:
+    - id: qq-memory
+      name: dsh-qq-memory
+      config:
+        enabled: true
